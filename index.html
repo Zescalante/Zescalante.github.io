@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zacharias Escalante · Data Scientist</title>
+<meta name="claude:search" content="Personal portfolio site for a data scientist with an astrophysics PhD. A dark observatory-style page opens with a telescope eyepiece that zooms from a wide mass map into a galaxy cluster as you scroll, followed by an about section, an interactive cluster image and surface-brightness profile viewer, project cards, climbing charts and contact links.">
+<meta name="description" content="Zacharias Escalante: astrophysics PhD turned data scientist. Faint signals, large image data, machine learning and causal inference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="page">
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Zacharias Escalante</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <ul id="navlinks">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="resume.html">Résumé</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-sticky">
+    <div class="intro">
+      <div class="eyebrow">Data scientist · PhD, Astrophysics</div>
+      <h1>Finding <em>faint signals</em> in very large data.</h1>
+      <p class="lede">I spent my PhD pulling weak signals out of terabytes of telescope imaging. Now I use the same toolkit, from scalable pipelines and careful statistics to machine learning, on data science problems.</p>
+      <div class="btns">
+        <a class="btn primary" href="resume.html">Résumé</a>
+        <a class="btn" href="https://github.com/Zescalante">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/zacharias-escalante/">LinkedIn</a>
+      </div>
+      <div class="scroll-hint mono"><i></i>Scroll to zoom in</div>
+    </div>
+
+    <div class="scope">
+      <div class="frame" id="frame">
+        <div class="stage">
+          <img id="wideImg" alt="Weak-lensing mass map contours over a wide survey field around Abell 3911" decoding="async">
+          <div class="target" id="target"></div>
+          <img id="zoomImg" class="zoom" alt="Galaxy cluster image with surface-brightness contours" decoding="async">
+        </div>
+        <div class="vignette"></div>
+        <div class="reticle" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <g stroke="rgba(227,181,91,.55)" stroke-width=".18" fill="none">
+              <circle cx="50" cy="50" r="49.6"/>
+              <line x1="50" y1="0" x2="50" y2="7"/><line x1="50" y1="93" x2="50" y2="100"/>
+              <line x1="0" y1="50" x2="7" y2="50"/><line x1="93" y1="50" x2="100" y2="50"/>
+              <line x1="50" y1="46" x2="50" y2="48.5"/><line x1="50" y1="51.5" x2="50" y2="54"/>
+              <line x1="46" y1="50" x2="48.5" y2="50"/><line x1="51.5" y1="50" x2="54" y2="50"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="hud" aria-live="polite">
+        <div class="target-name" id="hudName"></div>
+        <div class="coords mono" id="hudCoords"></div>
+        <div class="caption" id="hudCap"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="idx">01</span><h2>About</h2></div>
+      <div class="about-grid">
+        <div>
+          <p>I hold a PhD in astrophysics from Brown University, where I studied galaxy clusters as part of the Local Volume Complete Cluster Survey (LoVoCCS). Much of that work came down to measuring light so faint it is invisible in any single object.</p>
+          <p class="muted">In practice, that meant building Python and Bash pipelines on high-performance computing clusters to process terabyte-scale imaging covering millions of objects, then working out what was real and what was noise. I now apply that to experimentation, causal inference and applied machine learning.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Now</dt><dd>Causal inference project · Kilter data</dd></div>
+          <div><dt>PhD</dt><dd>Astrophysics, Brown University</dd></div>
+          <div><dt>BS</dt><dd>The University of Texas at Austin</dd></div>
+          <div><dt>Tools</dt><dd>Python · pandas · scikit-learn · HPC</dd></div>
+          <div><dt>Off-hours</dt><dd>Bouldering, mostly on a Kilter Board</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap">
+      <div class="sec-head"><span class="idx">02</span><h2>Clusters in faint light</h2></div>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Clusters"></div>
+      <div class="viewer panel">
+        <div class="img-wrap" id="imgWrap">
+          <img id="clusterImg" alt="" decoding="async">
+          <svg viewBox="0 0 1 1" preserveAspectRatio="none" id="imgOverlay" aria-hidden="true"></svg>
+          <div class="img-label" id="imgLabel"></div>
+        </div>
+        <div class="side">
+          <div class="meta"><span id="clusterBand"></span> · μ<sub>lim</sub> <span id="clusterLim"></span> mag/arcsec²</div>
+          <h3 id="clusterName"></h3>
+          <p class="muted" id="profileNote" style="font-size:15px;margin-bottom:0"></p>
+          <div class="bands" id="bands" role="group" aria-label="Filter band"></div>
+          <div class="chart-box"><svg id="profile" role="img" aria-label="Radial surface-brightness profile"></svg></div>
+          <div class="readout" id="readout">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="idx">03</span><h2>Projects</h2></div>
+      <div class="cards">
+        <article class="card panel">
+          <div class="status"><i></i>PhD research</div>
+          <h3>Faint-signal measurement at survey scale</h3>
+          <p>End-to-end pipelines that processed terabytes of imaging across millions of galaxies to extract a weak statistical signal from very noisy data.</p>
+          <div class="tags"><span>Python</span><span>Bash</span><span>HPC</span><span>image processing</span></div>
+        </article>
+        <article class="card panel">
+          <div class="status"><i></i>Applied ML</div>
+          <h3>Machine learning on 2M+ records</h3>
+          <p>Classification and regression with CNNs, k-nearest neighbors and fully connected networks on datasets of more than two million records.</p>
+          <div class="tags"><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>neural nets</span></div>
+        </article>
+        <article class="card panel">
+          <div class="status wip"><i></i>In progress</div>
+          <h3>Causal inference project</h3>
+          <p>Write-up coming soon.</p>
+          <div class="tags"><span>causal inference</span><span>experimentation</span></div>
+        </article>
+        <article class="card panel">
+          <div class="status wip"><i></i>In progress</div>
+          <h3>Six years of Kilter Board data</h3>
+          <p>Analyzing my own climbing logbook to see how training and performance have changed over time.</p>
+          <div class="tags"><span>Python</span><span>EDA</span><span>personal data</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="climbing">
+    <div class="wrap">
+      <div class="sec-head"><span class="idx">04</span><h2>Off the telescope</h2></div>
+      <div class="sync"><i id="syncDot" hidden></i><span id="syncText">Kilter logbook</span></div>
+      <div class="climb">
+        <div class="panel"><h3>Send pyramid</h3><div id="pyramid"></div></div>
+        <div class="panel"><h3>Sends per month · last 24 months</h3><div id="monthly"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's talk data.</h2>
+    <p class="muted" style="max-width:540px">I'm open to data science roles and always happy to chat with people working on experimentation, causal inference or messy image data.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:zachariasescalante@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/zacharias-escalante/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Zescalante">GitHub</a>
+    </div>
+    <div class="contact-line">zachariasescalante@gmail.com</div>
+    <div class="foot-meta mono">
+      <span>© <span id="year">2026</span> Zacharias Escalante</span>
+      <span>Imaging: <a href="https://sites.brown.edu/astrolensing/">LoVoCCS</a>, DECam on the Blanco 4 m telescope</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/zoom.js"></script>
+<script src="assets/js/research.js"></script>
+<script src="assets/js/kilter.js"></script>
+</body>
+</html>

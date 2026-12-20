@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Zacharias Escalante</title>
+<meta name="claude:search" content="Blog index for a data scientist with an astrophysics background. A dark page listing dated posts on data science, statistics, astronomy and climbing data, each with a title and short summary.">
+<meta name="description" content="Notes on data science, statistics, astronomy and climbing data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="page">
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Zacharias Escalante</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <ul id="navlinks">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="resume.html">Résumé</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+<header class="page-head"><div class="wrap">
+  <div class="eyebrow">Blog</div>
+  <h1>Notes</h1>
+  <p>Write-ups on data science, statistics, the occasional galaxy cluster and too much climbing data.</p>
+</div></header>
+<section class="block" style="padding-top:20px"><div class="wrap">
+  <ul class="posts" id="posts"></ul>
+</div></section>
+</main>
+</div>
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's talk data.</h2>
+    <div class="btns">
+      <a class="btn primary" href="mailto:zachariasescalante@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/zacharias-escalante/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Zescalante">GitHub</a>
+    </div>
+    <div class="contact-line">zachariasescalante@gmail.com</div>
+    <div class="foot-meta mono">
+      <span>© <span id="year">2026</span> Zacharias Escalante</span>
+      <span>Imaging: <a href="https://sites.brown.edu/astrolensing/">LoVoCCS</a>, DECam on the Blanco 4 m telescope</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script>
+{
+  /* To publish a post: copy blog/post-template.html to blog/your-post.html,
+     write it, then add an entry here (newest first). */
+  const POSTS = [
+    // { title: 'What astrophysics taught me about A/B tests', date: '2027-01-10', summary: 'One or two sentences.', url: 'blog/your-post.html' },
+  ];
+  const list = document.getElementById('posts');
+  if (!POSTS.length) {
+    const d = document.createElement('div'); d.className = 'empty';
+    d.textContent = 'First post coming soon.'; list.replaceWith(d);
+  } else {
+    for (const p of POSTS) {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.className = 'post panel'; a.href = p.url;
+      const dt = document.createElement('div'); dt.className = 'date';
+      dt.textContent = new Date(p.date + 'T12:00').toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' });
+      const h = document.createElement('h3'); h.textContent = p.title;
+      const s = document.createElement('p'); s.textContent = p.summary;
+      a.append(dt, h, s); li.append(a); list.append(li);
+    }
+  }
+}
+</script>
+</body>
+</html>
