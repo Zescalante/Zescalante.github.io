@@ -85,13 +85,31 @@
     }
     node('path', { d: path, class: 'sky-median' }, svg);
 
-    /* hover: one column per month, native tooltip with the month's count and median */
+    /* hover / tap: one column per month, with a tooltip showing the month's count and median */
+    const tip = document.createElement('div'); tip.className = 'sky-tip'; tip.hidden = true;
+    const tipHead = document.createElement('b'), tipBody = document.createElement('span');
+    tip.append(tipHead, tipBody); mon.appendChild(tip);
+    const dot = node('circle', { r: 3.5, class: 'sky-dot', visibility: 'hidden' }, svg);
     const hit = node('g', {}, svg), colW = iw / 24;
+    const show = (m, r) => {
+      tipHead.textContent = `${MON[m.d.getMonth()]} ${m.d.getFullYear()}`;
+      tipBody.textContent = m.gs.length ? `${m.gs.length} send${m.gs.length === 1 ? '' : 's'} · median V${m.med}` : 'No sends logged';
+      tip.hidden = false;
+      if (m.gs.length) { dot.setAttribute('cx', X(m.d.getTime())); dot.setAttribute('cy', Y(m.med)); dot.setAttribute('visibility', 'visible'); }
+      else dot.setAttribute('visibility', 'hidden');
+      const box = mon.getBoundingClientRect(), col = r.getBoundingClientRect();
+      const x = col.left + col.width / 2 - box.left, w = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(box.width - w, x - w / 2)) + 'px';
+      const yTop = (m.gs.length ? Y(m.med) * box.width / W : 0) - tip.offsetHeight - 12;
+      tip.style.top = Math.max(0, yTop) + 'px';
+    };
+    const hide = () => { tip.hidden = true; dot.setAttribute('visibility', 'hidden'); hit.querySelectorAll('.on').forEach(e => e.classList.remove('on')); };
     months.forEach((m, i) => {
       const r = node('rect', { x: ml + colW * i, y: mt, width: colW, height: ih, class: 'sky-hit' }, hit);
-      const tt = node('title', {}, r);
-      tt.textContent = `${MON[m.d.getMonth()]} ${m.d.getFullYear()}: ${m.gs.length} sends` + (m.gs.length ? ` · median V${m.med}` : '');
+      r.addEventListener('pointerenter', () => { hit.querySelectorAll('.on').forEach(e => e.classList.remove('on')); r.classList.add('on'); show(m, r); });
+      r.addEventListener('pointerdown', () => { r.classList.add('on'); show(m, r); });
     });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
   };
 
   const empty = (box, text) => { box.innerHTML = ''; const d = document.createElement('div'); d.className = 'empty'; d.textContent = text; box.append(d); };

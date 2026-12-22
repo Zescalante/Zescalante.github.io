@@ -93,7 +93,11 @@
 .sky-star.hot { fill: #fff4d6; }
 .sky-median { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .7; stroke-linejoin: round; }
 .sky-hit { fill: transparent; }
-.sky-hit:hover { fill: rgba(227, 181, 91, .06); }
+.sky-hit:hover, .sky-hit.on { fill: rgba(227, 181, 91, .06); }
+#monthly { position: relative; }
+.sky-dot { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; pointer-events: none; }
+.sky-tip { position: absolute; pointer-events: none; z-index: 2; white-space: nowrap; background: #0b0e17; border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+.sky-tip b { display: block; color: var(--ink); font-weight: 500; }
 
 @media (max-width: 860px) {
   .hero { height: 260vh; }
