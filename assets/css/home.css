@@ -86,10 +86,14 @@
 .pyr-row span:last-child { text-align: right; color: var(--ink); }
 .pyr-track { display: flex; justify-content: center; }
 .pyr-track i { display: block; height: 16px; border-radius: 3px; background: var(--accent); opacity: .8; }
-.mon-cols { display: flex; align-items: flex-end; gap: 3px; height: 170px; }
-.mon-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
-.mon-col i { display: block; width: 100%; background: var(--accent); opacity: .6; border-radius: 2px 2px 0 0; }
-.mon-axis { display: flex; justify-content: space-between; color: var(--muted); margin-top: 8px; font-size: 11px; }
+.sky { display: block; }
+.sky text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.sky-grid { stroke: var(--line); }
+.sky-star { fill: var(--accent); }
+.sky-star.hot { fill: #fff4d6; }
+.sky-median { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .7; stroke-linejoin: round; }
+.sky-hit { fill: transparent; }
+.sky-hit:hover { fill: rgba(227, 181, 91, .06); }
 
 @media (max-width: 860px) {
   .hero { height: 260vh; }
