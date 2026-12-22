@@ -1,0 +1,47 @@
+name: Kilter sync
+
+# Weekly: pull new sends from the Kilter app and update data/kilter.json.
+# Needs two repository secrets: KILTER_EMAIL and KILTER_PASSWORD.
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays 14:17 UTC (9:17 am Eastern in winter)
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kilter-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install BoardLib
+        run: pip install "boardlib==0.16.0"
+
+      - name: Pull logbook and rebuild data/kilter.json
+        env:
+          KILTER_EMAIL: ${{ secrets.KILTER_EMAIL }}
+          KILTER_PASSWORD: ${{ secrets.KILTER_PASSWORD }}
+        run: python scripts/kilter_sync.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kilter.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Kilter sync: update climbing data"
+            git push
+          fi
