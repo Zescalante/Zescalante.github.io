@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zacharias Escalante · Data Scientist</title>
-<meta name="claude:search" content="Personal portfolio site for a data scientist with an astrophysics PhD. A dark observatory-style page opens with a telescope eyepiece that zooms from a wide mass map into a galaxy cluster as you scroll, followed by an about section, an interactive cluster image and surface-brightness profile viewer, project cards, climbing charts and contact links.">
+<meta name="claude:search" content="Personal portfolio site for a data scientist with a physics PhD. A dark observatory-style page opens with a telescope eyepiece that zooms from a wide mass map into a galaxy cluster as you scroll, followed by an about section, an interactive cluster image and surface-brightness profile viewer, project cards, climbing charts and contact links.">
 <meta name="description" content="Zacharias Escalante: astrophysics PhD turned data scientist. Faint signals, large image data, machine learning and causal inference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
 <header class="hero" id="hero">
   <div class="hero-sticky">
     <div class="intro">
-      <div class="eyebrow">Data scientist · PhD, Astrophysics</div>
+      <div class="eyebrow">Data scientist · Ph.D., Physics</div>
       <h1>Finding <em>faint signals</em> in very large data.</h1>
       <p class="lede">I spent my PhD pulling weak signals out of terabytes of telescope imaging. Now I use the same toolkit, from scalable pipelines and careful statistics to machine learning, on data science problems.</p>
       <div class="btns">
@@ -79,16 +79,15 @@
       <div class="sec-head"><span class="idx">01</span><h2>About</h2></div>
       <div class="about-grid">
         <div>
-          <p>I hold a PhD in astrophysics from Brown University, where I studied galaxy clusters as part of the Local Volume Complete Cluster Survey (LoVoCCS). Much of that work came down to measuring light so faint it is invisible in any single object.</p>
+          <p>I hold a Ph.D. in physics from Brown University, where I studied galaxy clusters as part of the Local Volume Complete Cluster Survey (LoVoCCS). Much of that work came down to measuring light so faint it is invisible in any single object.</p>
           <p class="muted">In practice, that meant building Python and Bash pipelines on high-performance computing clusters to process terabyte-scale imaging covering millions of objects, then working out what was real and what was noise. I now apply that to experimentation, causal inference and applied machine learning.</p>
         </div>
         <dl class="facts">
           <div><dt>Now</dt><dd>Causal inference project · Kilter data</dd></div>
-          <div><dt>PhD</dt><dd>Astrophysics, Brown University</dd></div>
-          <div><dt>BS</dt><dd>The University of Texas at Austin</dd></div>
-          <div><dt>Tools</dt><dd>Python · pandas · scikit-learn · HPC</dd></div>
-          <div><dt>Off-hours</dt><dd>Bouldering, Astrophotography</dd></div>
-        </dl>
+          <div><dt>Ph.D.</dt><dd>Physics, Brown University</dd></div>
+          <div><dt>B.S.</dt><dd>Physics &amp; Astronomy, UT Austin</dd></div>
+          <div><dt>Tools</dt><dd>Python · SQL · scikit-learn · HPC</dd></div>
+          <div><dt>Off-hours</dt><dd>Bouldering, Astrophotography</dd></div>        </dl>
       </div>
     </div>
   </section>
@@ -122,14 +121,26 @@
         <article class="card panel">
           <div class="status"><i></i>PhD research</div>
           <h3>Faint-signal measurement at survey scale</h3>
-          <p>End-to-end pipelines that processed terabytes of imaging across millions of galaxies to extract a weak statistical signal from very noisy data.</p>
-          <div class="tags"><span>Python</span><span>Bash</span><span>HPC</span><span>image processing</span></div>
+          <p>Processed terabyte-scale survey imaging on an HPC cluster, about 40% of my group's survey analysis, and built a reproducible workflow to extract low-intensity features and model background noise across 18 targets.</p>
+          <div class="tags"><span>Python</span><span>Bash</span><span>HPC</span><span>NumPy · SciPy · pandas</span></div>
         </article>
         <article class="card panel">
           <div class="status"><i></i>Applied ML</div>
-          <h3>Machine learning on 2M+ records</h3>
-          <p>Classification and regression with CNNs, k-nearest neighbors and fully connected networks on datasets of more than two million records.</p>
-          <div class="tags"><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>neural nets</span></div>
+          <h3>Classification on a messy 2M-row dataset</h3>
+          <p>Compared logistic regression, k-nearest neighbors, support vector and random forest classifiers on data with missing values. Tuning and feature engineering gave about a 12% accuracy gain over baseline.</p>
+          <div class="tags"><span>scikit-learn</span><span>pandas</span><span>feature engineering</span></div>
+        </article>
+        <article class="card panel">
+          <div class="status"><i></i>Deep learning</div>
+          <h3>Neural-network regression on astrophysical data</h3>
+          <p>Team project building fully connected networks, 1D CNNs and KNN models for a regression task on 200K+ rows, improving performance about 74% over baseline.</p>
+          <div class="tags"><span>neural networks</span><span>1D CNN</span><span>regression</span></div>
+        </article>
+        <article class="card panel">
+          <div class="status"><i></i>Data engineering</div>
+          <h3>Relational database with a Python ingestion pipeline</h3>
+          <p>Designed a normalized 8-table MySQL schema with keys, constraints, stored procedures and triggers, loaded through a Python pipeline and tested against 7 query requirements.</p>
+          <div class="tags"><span>SQL</span><span>MySQL</span><span>Python</span></div>
         </article>
         <article class="card panel">
           <div class="status wip"><i></i>In progress</div>
