@@ -117,3 +117,6 @@
 }
 .band:hover { color: var(--ink); border-color: var(--bc, var(--line-strong)); }
 .band[aria-pressed="true"] { color: #0b0b0b; background: var(--bc, var(--accent)); border-color: var(--bc, var(--accent)); }
+
+.card .code-link { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .03em; }
+.card .code-link:hover { text-decoration: underline; text-underline-offset: 3px; }
