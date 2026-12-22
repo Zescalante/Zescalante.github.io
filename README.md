@@ -1,80 +1,95 @@
 # zescalante.github.io
 
-Personal site of Zacharias Escalante. Plain HTML, CSS and JavaScript, with no build step.
+Personal site of Zacharias Escalante, live at **https://zescalante.github.io**.
+Plain HTML, CSS and JavaScript, served by GitHub Pages from the `main` branch. There is no build step.
 
-## Put it online (GitHub Pages, free)
+## Updating the site
 
-1. On GitHub, create a **public** repository named exactly `Zescalante.github.io`.
-2. Upload everything in this folder, including the hidden `.nojekyll` file, to the repository's top level.
-   (GitHub's web uploader: **Add file → Upload files**, then drag in the folder contents.)
-3. Go to **Settings → Pages** and set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. About a minute later the site is live at https://zescalante.github.io
+Edit a file on GitHub (or push from your computer) and commit to `main`. The live site updates about a minute later.
+If a change doesn't show up, do a hard refresh (Cmd+Shift+R).
 
-To preview on your own computer, run `python -m http.server` in this folder and open http://localhost:8000.
-Opening `index.html` directly also works, except the Kilter charts, which need a server.
+To preview locally, run `python -m http.server` in this folder and open http://localhost:8000.
+(Opening `index.html` directly works too, except the Kilter charts, which need a server.)
 
-## Files
+## What's where
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | Home: hero zoom, about, research viewer, projects, climbing, contact |
-| `publications.html` | Paper list. To add a paper, copy an `<li>` block |
-| `blog.html` | Blog index. Posts are listed in the `POSTS` array at the bottom |
-| `blog/post-template.html` | Copy this to start a new post |
-| `resume.html` | Résumé page. **Add `resume.pdf` to the top folder** and it appears automatically |
-| `assets/js/config.js` | **Hero and cluster settings: the file you'll edit most** |
-| `assets/img/` | Images |
-| `data/kilter.json` | Climbing data (not there yet; the section shows "coming soon" until it is) |
+| `index.html` | Home: hero zoom, about, cluster viewer, projects, climbing, contact |
+| `publications.html` | Paper list, newest first, with the Google Scholar link at the top. To add a paper, copy an `<li>` block |
+| `resume.html` + `resume.pdf` | Résumé page. Replace `resume.pdf` to update it; the page shows it automatically |
+| `blog.html`, `blog/post-template.html` | Blog, currently **hidden** from the menu (see below) |
+| `assets/js/config.js` | **Hero zoom and cluster viewer settings: the file you'll edit most** |
+| `assets/css/site.css` | Shared styles; colours and fonts are at the top (`--accent` drives every highlight) |
+| `assets/css/home.css` | Home-page-only styles |
+| `assets/img/` | Cluster images, plus `social-card.jpg` (the link-preview image) |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Site icon (Z monogram) |
+| `data/kilter.json` | Climbing data the charts read; rebuilt weekly (see below) |
+| `data/kilter_history.json` | Fixed export of sends from the old Aurora app (up to 2026-03-13) |
+| `scripts/kilter_sync.py`, `.github/workflows/kilter-sync.yml` | Weekly Kilter sync |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are. Keep it |
 
-## Adding or swapping cluster images
+The navigation menu and footer are repeated in each `.html` page; when you change one, change them all.
 
-Export images **without axes** so the browser can line them up by coordinates:
+## Cluster viewer
+
+Each cluster in `config.js` lists its cutout footprint (`ra`/`dec` of the image edges), its BCG position and
+`kpcPerArcsec`, and one entry per band:
+
+```js
+{ band: 'r', mulim: 29.86, img: 'assets/img/a3911-r-color.jpg',
+  profile: [[sma_kpc, mu, mu_err], ...],     // or null
+  shape:   [[sma_kpc, PA_rad, ellipticity], ...] }   // optional
+```
+
+- **Order:** clusters appear as tabs in the order they're listed (currently A1650, A3158, A3911).
+- **Profiles:** from the `*_intensity_profile_final.csv` files (`sma_kpc`, `sb_mag_calib`, `sb_mag_calib_err`);
+  limits and scale from `*_info.csv`. Points fainter than the band's limit are drawn as open markers.
+- **Hover ring:** follows the isophote `shape` (PA counter-clockwise from +x of the displayed image).
+  `showShape: false` on a cluster draws a plain circle instead, as for A3911, whose fitted PAs don't follow
+  the visible light.
+- **New images:** export them **without axes** so they line up by coordinates:
 
 ```python
 fig = plt.figure(figsize=(8, 8))
 ax = fig.add_axes([0, 0, 1, 1])
-ax.imshow(img, origin="lower", cmap="gray", extent=...)
+ax.imshow(img, origin="lower", cmap="gray", extent=...)   # light-on-dark for this site
 ax.contour(...)
 ax.axis("off")
-fig.savefig("a1307-sb.jpg", dpi=200, pad_inches=0)  # about 1400–2000 px square
+fig.savefig("cluster-band.jpg", dpi=200, pad_inches=0)   # about 1400–2000 px square
 ```
 
-Then add an entry in `config.js` with the RA/Dec of the image's **left/right** and **top/bottom** edges
-(the corners of the WCS footprint), the BCG position and the redshift. Cutout sizes can differ; the
-coordinates handle alignment and the kpc scale.
+The hero zoom (`HERO` at the top of `config.js`) works the same way: a wide image and a zoom image,
+each placed by the RA/Dec of its edges.
 
-For dark-background pages, plot the grayscale as light-on-dark (`cmap="gray"`, not `"gray_r"`).
+## Kilter sync
 
-## Adding surface-brightness profiles
+Every Monday a GitHub Action logs in to the Kilter app with BoardLib, adds sends since 2026-03-14 to the
+fixed Aurora history and commits a new `data/kilter.json` if anything changed. Only dates and grades are
+written, since the repo is public.
 
-Each cluster in `config.js` has a `bands` list. Each band has its image, its limiting depth
-and its profile as rows of `[sma_kpc, mu, mu_err]`, sorted by radius (`null` if not ready):
+- It needs two repository secrets: `KILTER_EMAIL` and `KILTER_PASSWORD`
+  (**Settings → Secrets and variables → Actions**).
+- To run it now: **Actions → Kilter sync → Run workflow**.
+- If the Kilter app returns nothing (for example after an API change), the run fails and leaves the data as it is.
 
-```js
-bands: [
-  { band: 'g', mulim: 29.72, img: 'assets/img/a3911-g-sb.jpg', profile: [[5.21, 20.44, 0.006], ...] },
-  { band: 'r', mulim: 29.86, img: 'assets/img/a3911-r-color.jpg', profile: [...] }
-]
+The home page draws a send pyramid and a sky map of every send in the last 24 months from this file.
+
+## Bringing the blog back
+
+Copy `blog/post-template.html` to `blog/your-post.html`, write the post, add it to the `POSTS` list at the
+bottom of `blog.html`, then put the menu link back in each page's `<nav>`:
+
+```html
+<li><a href="blog.html">Blog</a></li>
 ```
 
-With more than one band, g/r/i/z buttons appear; picking one swaps the image and highlights
-that profile. Points fainter than the band's limit are drawn as open markers. A3911's values
-come straight from the `*_intensity_profile_final.csv` files (`sma_kpc`, `sb_mag_calib`,
-`sb_mag_calib_err`) and `A3911_info.csv`.
+(In `blog/` pages the link is `../blog.html`.)
 
-## Kilter data
+## Link previews and icon
 
-Create `data/kilter.json`:
+Each page has Open Graph tags pointing to `assets/img/social-card.jpg` (1200×627), which LinkedIn and
+other sites show when the link is shared. LinkedIn caches previews; after changing the image, refresh it at
+https://www.linkedin.com/post-inspector/.
 
-```json
-{ "updated": "2026-12-19",
-  "sends": [ { "date": "2026-11-03", "grade": "V5" }, { "date": "2026-11-05", "grade": "V6" } ] }
-```
-
-The grade pyramid and the sends-per-month chart (last 24 months) build themselves from it.
-A scheduled GitHub Action could regenerate this file from an export later.
-
-## Changing the look
-
-Colours and fonts are at the top of `assets/css/site.css` (`--accent` drives every highlight).
-The navigation and footer are repeated in each `.html` page; update all of them when you change one.
+To change the site icon, replace the three favicon files in the top folder.
