@@ -128,3 +128,11 @@
 
 .card .code-link { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .03em; }
 .card .code-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* headshot */
+.about-side { display: flex; flex-direction: column; }
+.headshot {
+  width: 168px; height: 168px; border-radius: 50%; object-fit: cover; margin-bottom: 30px;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 7px rgba(0,0,0,.35), 0 0 0 8px var(--line), 0 18px 40px rgba(0,0,0,.5);
+}
+@media (max-width: 860px) { .headshot { width: 132px; height: 132px; margin-bottom: 24px; } }
